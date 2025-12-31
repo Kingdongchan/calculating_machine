@@ -1,16 +1,16 @@
 import tkinter as tk
 #버튼 만드는 class
 class button:
-    def __init__(self, _text, _row, _column, _padx, _pady):
+    def __init__(self, _text, _padx, _pady, _row, _column):
         self._text = _text
-        self._row = _row
-        self._column = _column
         self._padx = _padx
         self._pady = _pady
+        self._row = _row
+        self._column =_column
     
     def button_maker(self):
-        tk.Button(root, text=self._text, padx=self._padx, pady=self._pady).grid(row=self._row, column=self._column)
-
+        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady)
+        btn.grid(row=self._row, column=self._column)
 
 root = tk.Tk()
 root.title("계산기")
@@ -24,8 +24,20 @@ entry.grid(row=0, column=0, columnspan=4)
 button_type = [
     "1", "2", "3", "+",
     "4", "5", "6", "-",
-    "7", "8", "9", "*"
-    "Delete", "0", "=", "%"
+    "7", "8", "9", "*",
+    "Del", "0", "=", "%"
 ]
+
+# 버튼들을 하나씩 호출 한 뒤 버튼 만들기
+
+for i in range(len(button_type)):
+    
+    #나머지를 이용 
+    row_num = (i // 4) + 1
+    #몫을 이용
+    col_num = i % 4
+
+    btn_ = button(button_type[i], 5, 5, row_num, col_num)
+    btn_.button_maker()
 
 root.mainloop()
