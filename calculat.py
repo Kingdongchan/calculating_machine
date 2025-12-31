@@ -9,7 +9,7 @@ class button:
         self._column =_column
     
     def button_maker(self):
-        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady, comman=lambda:insert_button(self._text))
+        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady, command=lambda:insert_button(self._text))
         btn.grid(row=self._row, column=self._column)
 
 #버튼을 누르면 입력창에 작성되게 하기
@@ -26,7 +26,20 @@ def insert_button(value):
 
     entry.config(state="readonly")
 
-
+#계산 함수만들기
+def calculating (value):
+    sum = entry.get()
+    # = 버튼을 누르면 계산이 되고 나머지 버튼은 눌러도 무반응이여야 함
+    if value =="=":
+        result = eval(sum)
+        
+        entry.config(state="normal")
+        entry.delete(0, tk.END)
+        entry.insert(0, result)
+        entry.config(state="readonly")
+    
+    else:
+        pass
 
 root = tk.Tk()
 root.title("계산기")
