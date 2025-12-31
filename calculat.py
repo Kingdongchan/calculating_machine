@@ -1,15 +1,17 @@
 import tkinter as tk
 #버튼 만드는 class
 class button:
-    def __init__(self, _text, _padx, _pady, _row, _column):
+    def __init__(self, _text, _padx, _pady, _row, _column, _width=3, _height= 2):
         self._text = _text
         self._padx = _padx
         self._pady = _pady
         self._row = _row
         self._column =_column
+        self._width = _width
+        self._height = _height 
     
     def button_maker(self):
-        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady, command=lambda:insert_button(self._text))
+        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady, command=lambda:insert_button(self._text), width=self._width, height=self._height)
         btn.grid(row=self._row, column=self._column)
 
 #버튼을 누르면 입력창에 작성되게 하기
