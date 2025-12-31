@@ -9,16 +9,20 @@ class button:
         self._column =_column
     
     def button_maker(self):
-        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady, comman=lambda:insert())
+        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady, comman=lambda:insert_button(self._text))
         btn.grid(row=self._row, column=self._column)
 
 #버튼을 누르면 입력창에 작성되게 하기
-def insert():
-    bring = int(btn_.get())
-    
+def insert_button(value):
     entry.config(state="normal") 
 
-    bring.insert(tk.END, f"{j}")
+    if value == "Del":
+        entry.delete(0, tk.END)
+    #등호는 아직 기능을 넣지 않음
+    elif value == "=":
+        pass
+    else:
+        entry.insert(tk.END, value)
 
     entry.config(state="readonly")
 
