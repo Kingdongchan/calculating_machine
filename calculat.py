@@ -16,30 +16,23 @@ class button:
 def insert_button(value):
     entry.config(state="normal") 
 
+    sum = entry.get()
+
     if value == "Del":
         entry.delete(0, tk.END)
     #등호는 아직 기능을 넣지 않음
     elif value == "=":
-        pass
-    else:
-        entry.insert(tk.END, value)
-
-    entry.config(state="readonly")
-
-#계산 함수만들기
-def calculating (value):
-    sum = entry.get()
-    # = 버튼을 누르면 계산이 되고 나머지 버튼은 눌러도 무반응이여야 함
-    if value =="=":
         result = eval(sum)
-        
+
         entry.config(state="normal")
         entry.delete(0, tk.END)
         entry.insert(0, result)
         entry.config(state="readonly")
     
     else:
-        pass
+        entry.insert(tk.END, value)
+
+    entry.config(state="readonly")
 
 root = tk.Tk()
 root.title("계산기")
