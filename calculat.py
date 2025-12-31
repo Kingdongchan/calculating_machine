@@ -9,8 +9,20 @@ class button:
         self._column =_column
     
     def button_maker(self):
-        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady)
+        btn = tk.Button(root, text=self._text, padx=self._padx, pady=self._pady, comman=lambda:insert())
         btn.grid(row=self._row, column=self._column)
+
+#버튼을 누르면 입력창에 작성되게 하기
+def insert():
+    bring = int(btn_.get())
+    
+    entry.config(state="normal") 
+
+    bring.insert(tk.END, f"{j}")
+
+    entry.config(state="readonly")
+
+
 
 root = tk.Tk()
 root.title("계산기")
@@ -28,16 +40,19 @@ button_type = [
     "Del", "0", "=", "%"
 ]
 
-# 버튼들을 하나씩 호출 한 뒤 버튼 만들기
+for j in button_type:
+    
+    continue
 
+# 버튼들을 하나씩 호출 한 뒤 버튼 만들기
 for i in range(len(button_type)):
     
     #나머지를 이용 
     row_num = (i // 4) + 1
     #몫을 이용
     col_num = i % 4
-
     btn_ = button(button_type[i], 5, 5, row_num, col_num)
     btn_.button_maker()
+
 
 root.mainloop()
